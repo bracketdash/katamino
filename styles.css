@@ -1,0 +1,166 @@
+/* Katamino Solver: only what's particular to this app.
+   The frame and colors come from Playset (playset.css). */
+
+/* The board: 5 squares tall and one wide per piece, on a soft tray.
+   Squares are square, at most 56px, so a narrow board doesn't tower. */
+.tray {
+  background: var(--ps-surface-2);
+  border-radius: var(--ps-radius-lg);
+  padding: 8px;
+}
+
+.board {
+  --n: 5;
+  --gap: 2px;
+  aspect-ratio: var(--n) / 5;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  margin: 0 auto;
+  width: min(100%, calc(var(--n) * 56px));
+}
+
+.sq {
+  align-items: center;
+  background: var(--ps-surface);
+  border: var(--gap) solid var(--ps-surface-2);
+  border-radius: 3px;
+  display: flex;
+  font-size: 15px;
+  font-weight: var(--ps-weight-bold);
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Each piece keeps one color, on the board and on its button. */
+.p-F { --piece: var(--ps-piece-red); }
+.p-I { --piece: var(--ps-piece-orange); }
+.p-L { --piece: var(--ps-piece-yellow); --on: var(--ps-piece-dark); }
+.p-N { --piece: var(--ps-piece-lime); --on: var(--ps-piece-dark); }
+.p-P { --piece: var(--ps-piece-green); }
+.p-T { --piece: var(--ps-piece-teal); }
+.p-U { --piece: var(--ps-piece-blue); }
+.p-V { --piece: var(--ps-piece-purple); }
+.p-W { --piece: var(--ps-piece-pink); }
+.p-X { --piece: var(--ps-piece-dark); }
+.p-Y { --piece: var(--ps-wood-edge); --on: var(--ps-piece-dark); }
+.p-Z { --piece: var(--ps-piece-light); --on: var(--ps-piece-dark); }
+
+.sq[class*="p-"] {
+  background: var(--piece);
+  background-clip: padding-box;
+  border-radius: 0;
+  color: var(--on, var(--ps-on-color));
+}
+
+/* The status bar (.ps-status-bar) comes from Playset; here it sits a little lower. */
+.ps-status-bar {
+  margin-top: var(--ps-space-4);
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--ps-space-3);
+}
+
+.answers[hidden] {
+  display: none;
+}
+
+.which {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 84px;
+}
+
+/* The pieces to pick from: twelve buttons, each with a picture of its piece. */
+.count {
+  margin: var(--ps-space-4) 0 var(--ps-space-2);
+  text-align: center;
+}
+
+.picker {
+  display: grid;
+  gap: var(--ps-space-2);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* The picture gets the same height on every button, so the letters line up. */
+.piece {
+  align-content: center;
+  display: grid;
+  gap: 4px;
+  grid-template-rows: 36px auto;
+  height: auto;
+  justify-items: center;
+  place-items: center;
+  min-height: 72px;
+  padding: 6px 4px;
+}
+
+.piece svg {
+  fill: var(--ps-faint);
+}
+
+.piece span {
+  color: var(--ps-muted);
+  font-weight: var(--ps-weight-bold);
+}
+
+.piece[aria-pressed="true"] {
+  background: var(--ps-accent-soft);
+  border-color: var(--ps-accent);
+}
+
+.piece[aria-pressed="true"] span {
+  color: var(--ps-accent-ink);
+}
+
+.piece[data-piece="F"][aria-pressed="true"] svg { fill: var(--ps-piece-red); }
+.piece[data-piece="I"][aria-pressed="true"] svg { fill: var(--ps-piece-orange); }
+.piece[data-piece="L"][aria-pressed="true"] svg { fill: var(--ps-piece-yellow); }
+.piece[data-piece="N"][aria-pressed="true"] svg { fill: var(--ps-piece-lime); }
+.piece[data-piece="P"][aria-pressed="true"] svg { fill: var(--ps-piece-green); }
+.piece[data-piece="T"][aria-pressed="true"] svg { fill: var(--ps-piece-teal); }
+.piece[data-piece="U"][aria-pressed="true"] svg { fill: var(--ps-piece-blue); }
+.piece[data-piece="V"][aria-pressed="true"] svg { fill: var(--ps-piece-purple); }
+.piece[data-piece="W"][aria-pressed="true"] svg { fill: var(--ps-piece-pink); }
+.piece[data-piece="X"][aria-pressed="true"] svg { fill: var(--ps-piece-dark); }
+.piece[data-piece="Y"][aria-pressed="true"] svg { fill: var(--ps-wood-edge); }
+.piece[data-piece="Z"][aria-pressed="true"] svg { fill: var(--ps-piece-light); stroke: var(--ps-line-strong); stroke-width: 0.06; }
+
+#solve {
+  margin-top: var(--ps-space-4);
+}
+
+.random-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin-top: var(--ps-space-3);
+}
+
+.random-row .ps-hint {
+  margin: 0;
+}
+
+.random-row .ps-stepper svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin: var(--ps-space-4) 0 var(--ps-space-2);
+}
+
+/* Larger screens: the piece count starts at the top of its pane. */
+@media (min-width: 960px) {
+  .ps-pane > .count { margin-top: 0; }
+}
