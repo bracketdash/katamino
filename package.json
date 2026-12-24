@@ -3,7 +3,8 @@
   "private": true,
   "description": "Pick your Katamino pieces and see them packed into their board, or deal a random set that fits.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   },
   "devDependencies": {
     "playset": "^1.1.2"
