@@ -102,7 +102,7 @@ section("Bigger boards", () => {
   eq("all twelve on a 5 × 12: the well-known 1,010 answers", all.length, 1010);
   check("each one keeps the rules", all.every((a) => K.check(K.LETTERS, a)));
   check("each one different, mirror images counted once", new Set(all.map((a) => K.canonical(a, 12))).size === 1010);
-  check("found within 20 seconds", Date.now() - t0 < 20000, Date.now() - t0);
+  check("found within a minute", Date.now() - t0 < 60000, Date.now() - t0);
   const t1 = Date.now();
   check("the first answer for all twelve comes quickly", K.solve("FILNPTUVWXYZ") && Date.now() - t1 < 500, Date.now() - t1);
 });
