@@ -9,6 +9,11 @@
   padding: 8px;
 }
 
+/* As tall as it gets, so the pieces under it don't move as you pick them. */
+@media (max-width: 959px) {
+  .tray { align-content: center; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 296px; }
+}
+
 .board {
   --n: 5;
   --gap: 2px;
